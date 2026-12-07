@@ -1,0 +1,8 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": ["iam:CreatePolicyVersion", "iam:SetDefaultPolicyVersion", "iam:ListPolicies", "iam:GetPolicyVersion"], "Resource": "*" },
+    { "Effect": "Allow", "Action": "iam:AttachUserPolicy", "Resource": "*" },
+    { "Effect": "Allow", "Action": "iam:CreateAccessKey", "Resource": "*" }
+  ]
+}
