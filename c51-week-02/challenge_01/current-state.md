@@ -52,4 +52,4 @@
 ```
 
 - **Notes**: The actual policy might be scoped only broader than this. For RunInstances call, I added other resources than instance/* since apparently it needs more. 
-- **Iffy Permissions**: routine etl job should never have to perform "ListUsers" or "RunInstances". Even though it  was used to perform incidence response, a normal etl job should never have admin-level IAM permissions. We should have a separate dedicated MFA-protected user account for break-glass incidence response scenario. 
+- **Iffy Permissions**: routine etl job should never have to perform "ListUsers" or "RunInstances". Even though it  was used to perform incidence response, a normal etl job should never have admin-level IAM permissions. We should have a separate dedicated MFA-protected user or role for break-glass incidence response scenario. 
