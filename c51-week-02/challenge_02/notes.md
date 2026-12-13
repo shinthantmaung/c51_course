@@ -26,8 +26,10 @@ WHERE p.event_source = 'iam.amazonaws.com'
   AND p.error_code IS NULL
   AND p.resource_arn <> p.principal_arn;   
 ```
-**Why**: passRole followed immediately by compute creation is a dangerous activity. 
+**Why**: passRole followed immediately by compute creation is a dangerous activity. <br>
 **Note**: In reality, "passRole" does not exist as separate API call. It acts like a permission check when assigning a role for createCompute. 
+
+---
 
 2. 
 ```sql
@@ -60,8 +62,10 @@ WHERE cp.event_name   = 'CreatePolicyVersion'
   AND cp.error_code IS NULL;
 ```
 
-**Why**: CreatePolicyVersion immediately followed by SetPolicyVersion is dangerous. CreatePolicyVersion for multi-principal policy is also extremely dangerous.
+**Why**: CreatePolicyVersion immediately followed by SetPolicyVersion is dangerous. CreatePolicyVersion for multi-principal policy is also extremely dangerous.<br>
 **Note**: It is not possible to know which policy is multi-principal with current table data. 
+
+---
 
 3. 
 ```sql
@@ -74,8 +78,10 @@ WHERE event_source = 'iam.amazonaws.com'
   AND (resource_arn IS NULL OR resource_arn <> principal_arn); 
 ```
 
-**Why**: Attaching Policy other user or role is dangerous. If the policy getting attached is high-priv, it can escalate the harm.
+**Why**: Attaching Policy other user or role is dangerous. If the policy getting attached is high-priv, it can escalate the harm. <br>
 **Note**: It is not possible to know which policy is the one getting attached with current table data. 
+
+---
 
 4. 
 ```sql
@@ -97,9 +103,10 @@ WHERE event_source = 'sts.amazonaws.com'
   AND (resource_arn LIKE '%admin%' OR resource_arn LIKE '%root%' OR resource_arn LIKE '%power%');
 ```
 
-**Why**: Getting assumed by principal not on role's allow-list is dangerous. Also assuming high-priv roles without MFA is a bad one
+**Why**: Getting assumed by principal not on role's allow-list is dangerous. Also assuming high-priv roles without MFA is a bad one<br>
 **Note**: It is not possible to know allow-list or high-priv roles with current table data. 
-
+ 
+---
 
 5. 
 ```sql
