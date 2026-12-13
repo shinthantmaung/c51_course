@@ -1,6 +1,7 @@
 ### **Detection Queries for suspicious IAM calls**
 
-1. ```sql
+1. 
+```sql
 SELECT p.event_id        AS passrole_event_id,
        p.event_time      AS passrole_time,
        p.principal_arn,
@@ -28,7 +29,8 @@ WHERE p.event_source = 'iam.amazonaws.com'
 **Why**: passRole followed immediately by compute creation is a dangerous activity. 
 **Note**: In reality, "passRole" does not exist as separate API call. It acts like a permission check when assigning a role for createCompute. 
 
-2. ```sql
+2. 
+```sql
 -- 2a. Any successful policy-version rewrite
 SELECT event_id, event_time, principal_arn, event_name,
        resource_arn AS policy_arn, source_ip, mfa_authenticated
@@ -61,7 +63,8 @@ WHERE cp.event_name   = 'CreatePolicyVersion'
 **Why**: CreatePolicyVersion immediately followed by SetPolicyVersion is dangerous. CreatePolicyVersion for multi-principal policy is also extremely dangerous.
 **Note**: It is not possible to know which policy is multi-principal with current table data. 
 
-3. ```sql
+3. 
+```sql
 SELECT event_id, event_time, principal_arn, event_name,
        resource_arn AS target_identity, source_ip, mfa_authenticated
 FROM iam_access_log
@@ -74,7 +77,8 @@ WHERE event_source = 'iam.amazonaws.com'
 **Why**: Attaching Policy other user or role is dangerous. If the policy getting attached is high-priv, it can escalate the harm.
 **Note**: It is not possible to know which policy is the one getting attached with current table data. 
 
-4. ```sql
+4. 
+```sql
 -- 4a. Successful AssumeRole without MFA (high signal when the role normally requires MFA)
 SELECT event_id, event_time, principal_arn,
        resource_arn AS assumed_role, source_ip, mfa_authenticated
@@ -97,7 +101,8 @@ WHERE event_source = 'sts.amazonaws.com'
 **Note**: It is not possible to know allow-list or high-priv roles with current table data. 
 
 
-5. ```sql
+5. 
+```sql
 SELECT event_id, event_time, principal_arn,
        resource_arn AS target_user, source_ip, mfa_authenticated
 FROM iam_access_log
