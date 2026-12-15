@@ -46,7 +46,7 @@
 }
 ```
 
-**Note**: We can't restrict pull requests to main only on IAM trust policy. It has to be enforced on workflow-level. 
+**Note**: We can't restrict pull requests to main only on IAM trust policy. It has to be enforced on workflow-level. <br>
 **Why giving deploy permissions to pull request is bad**:
 - Anyone who can open a PR can trigger the path — on public repos that can include external fork authors; on private repos it includes contributors.
 
