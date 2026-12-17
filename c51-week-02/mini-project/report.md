@@ -56,12 +56,10 @@ FROM     policy_permissions
 GROUP BY policy_label
 ORDER BY policy_label;
 ```
-╭──────────────┬──────────────────╮
-│ policy_label │ permission_count │
-╞══════════════╪══════════════════╡
-│ after        │                3 │
-│ before       │                4 │
-╰──────────────┴──────────────────╯
+| policy_label | permission_count |
+|--------------|-----------------:|
+| after        |                3 |
+| before       |                4 |
 
 #### 2. Count of permissions with a wildcard (*) resource, before vs. after
 ```sql
@@ -71,13 +69,10 @@ FROM     policy_permissions
 GROUP BY policy_label
 ORDER BY policy_label;
 ```
-
-╭──────────────┬────────────────╮
-│ policy_label │ wildcard_count │
-╞══════════════╪════════════════╡
-│ after        │              0 │
-│ before       │              4 │
-╰──────────────┴────────────────╯
+| policy_label | wildcard_count |
+|--------------|---------------:|
+| after        |              0 |
+| before       |              4 |
 
 #### 3. Count of granted priv-esc-primitive actions, before vs. after
 ```sql
@@ -87,12 +82,10 @@ FROM     policy_permissions
 GROUP BY policy_label
 ORDER BY policy_label;
 ```
-╭──────────────┬───────────────╮
-│ policy_label │ privesc_count │
-╞══════════════╪═══════════════╡
-│ after        │             0 │
-│ before       │             3 │
-╰──────────────┴───────────────╯
+| policy_label | privesc_count |
+|--------------|--------------:|
+| after        |             0 |
+| before       |             3 |
 
 #### 4. The specific list of actions removed between before and after
 ```sql
@@ -107,12 +100,9 @@ WHERE    b.policy_label    = 'before'
   AND    a.id IS NULL
 ORDER BY b.is_privesc_primitive DESC, b.action;
 ```
-
-╭───────────────────────┬──────────┬──────────────────────╮
-│        action         │ resource │ is_privesc_primitive │
-╞═══════════════════════╪══════════╪══════════════════════╡
-│ iam:AttachUserPolicy  │ *        │                    1 │
-│ iam:CreateAccessKey   │ *        │                    1 │
-│ iam:PassRole          │ *        │                    1 │
-│ lambda:CreateFunction │ *        │                    0 │
-╰───────────────────────┴──────────┴──────────────────────╯
+| action                | resource | is_privesc_primitive |
+|-----------------------|----------|---------------------:|
+| iam:AttachUserPolicy  | *        |                    1 |
+| iam:CreateAccessKey   | *        |                    1 |
+| iam:PassRole          | *        |                    1 |
+| lambda:CreateFunction | *        |                    0 |
