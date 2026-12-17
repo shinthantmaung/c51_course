@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UpdateOnlyCheckoutApiHandler",
+      "Effect": "Allow",
+      "Action": "lambda:UpdateFunctionCode",
+      "Resource": "arn:aws:lambda:us-east-1:119590993706:function:checkout-api-handler"
+    },
+    {
+      "Sid": "ReadOnlyCheckoutApiHandlerConfig",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration"
+      ],
+      "Resource": "arn:aws:lambda:us-east-1:119590993706:function:checkout-api-handler"
+    }
+  ]
+}
