@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Id": "crunchnotes-billing-key-policy",
+  "Statement": [
+    {
+      "Sid": "AccountRootCanManageKeyItself",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::119590993706:root"},
+      "Action": "kms:*",
+      "Resource": "*"
+    }
+  ]
+}
+
