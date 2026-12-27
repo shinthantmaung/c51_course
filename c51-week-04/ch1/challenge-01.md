@@ -1,4 +1,4 @@
-# Crunch Ledger — Key Hierarchy (challenge-01)
+# 1. Crunch Ledger — Key Hierarchy 
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,7 @@ flowchart TD
     CMK_AUDIT["<b>CMK: ledger-audit-key</b><br/>(restricted, no delete)<br/>Enc: logging sidecar (encrypt-only)<br/>Dec: security team (decrypt-only)"]
 
     DK_DB["Data key<br/>(per DB volume)"]
-    DK_BANK["Data key<br/>(per sensitive row)"]
+    DK_BANK["Data key<br/>(per sensitive field/row)"]
     DK_RECEIPTS["Data key<br/>(per S3 object)"]
     DK_EXPORTS["Data key<br/>(per export object)"]
     DK_ANALYTICS["Data key<br/>(per warehouse volume)"]
@@ -31,6 +31,6 @@ flowchart TD
     classDef dk fill:#bfdbfe,stroke:#60a5fa,stroke-width:1px,color:#1e3a8a;
     class ROOT root;
     class CMK_DB,CMK_BANK,CMK_RECEIPTS,CMK_EXPORTS,CMK_ANALYTICS,CMK_AUDIT cmk;
-    class DK_DB,DK_BANK,DK_RECEIPTS,DK_EXPORTS,DK_ANALYTICS,DK_AUDIT dk;```
-
-
+    class DK_DB,DK_BANK,DK_RECEIPTS,DK_EXPORTS,DK_ANALYTICS,DK_AUDIT dk;
+```
+**Notes**: `ledger db` encryption/decryption is done by managed service so permissions belong to that service while in **SSE-KMS**, S3 performs encryption/decrytion even though the permissions themselves belong to the identity it is performing in behalf of. 
