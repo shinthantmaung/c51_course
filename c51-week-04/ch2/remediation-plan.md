@@ -141,8 +141,8 @@ jobs:
 
 All four leaks were the same failure: a credential written into source. No scanner fixes that; it has to stop being possible by design.
 
-    - Store DATABASE_URL, AWS credentials, and API tokens in a secret manager (AWS Secrets Manager, SSM Parameter Store, Vault) or CI secrets.
+- Store DATABASE_URL, AWS credentials, and API tokens in a secret manager (AWS Secrets Manager, SSM Parameter Store, Vault) or CI secrets.
 
-    - Inject at runtime as environment variables. Commit 6's os.environ["AWS_ACCESS_KEY_ID"] is the correct shape — apply that pattern to all credentials, from the first commit, regardless of whether the repo is private.
+- Inject at runtime as environment variables. Commit 6's os.environ["AWS_ACCESS_KEY_ID"] is the correct shape — apply that pattern to all credentials, from the first commit, regardless of whether the repo is private.
 
-    - Prefer short-lived credentials where the platform offers them: IAM roles / STS instead of long-lived AWS keys, GitHub App installation tokens instead of PATs, IAM DB auth instead of DB passwords. A leaked short-lived token expires; a leaked static key doesn't.
+- Prefer short-lived credentials where the platform offers them: IAM roles / STS instead of long-lived AWS keys, GitHub App installation tokens instead of PATs, IAM DB auth instead of DB passwords. A leaked short-lived token expires; a leaked static key doesn't.
